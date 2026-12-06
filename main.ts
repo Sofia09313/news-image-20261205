@@ -194,11 +194,11 @@ let y = 30;
 
 // Masthead
 drawCentered("THE DAILY RECORD", y, 9, INK);
-y += 7 * 9 + 10;
+y += 7 * 9 + 8;
 drawText("ALL THE NEWS OF ONE DAY, ON ONE PAGE", MARGIN, y, 2, GREY);
 const volText = "VOL. 5 - NO. 340";
 drawText(volText, PAGE_W - MARGIN - textWidth(volText, 2), y, 2, GREY);
-y += CELL_H * 2 + 8;
+y += CELL_H * 2 + 6;
 rule(MARGIN, y, COL_W, 3, INK);
 y += 12;
 
@@ -215,7 +215,7 @@ y += 7 * 5 + 5;
 drawText("PILOT SAFE, WAR FEARS GROW", MARGIN, y, 5, INK);
 y += 7 * 5 + 8;
 drawText("PILOT RESCUED AT SEA - STRIKES ON QESHM REPORTED", MARGIN, y, 3, CRIMSON);
-y += CELL_H * 3 + 8;
+y += CELL_H * 3 + 6;
 for (const line of wrapWords(
   "A US F-16 crashed near the Strait of Hormuz; its pilot was rescued " +
     "by a drone boat off Oman, as Tehran warned the war could spin " +
@@ -271,7 +271,7 @@ const rightEnd = story(
   "Separatists seized 30 hostages at the mine; five people died and " +
     "about 950 were rescued."
 );
-y = Math.max(leftEnd, rightEnd) + 10;
+y = Math.max(leftEnd, rightEnd) + 8;
 
 const row2Top = y;
 const left2End = story(
@@ -292,11 +292,11 @@ const right2End = story(
 );
 y = Math.max(left2End, right2End) + 8;
 rule(MARGIN, y, COL_W, 2, INK);
-y += 12;
+y += 10;
 
 // In brief
 drawText("THE WORLD IN BRIEF", MARGIN, y, 3, NAVY);
-y += CELL_H * 3 + 4;
+y += CELL_H * 3;
 
 const briefs: Array<[string, string]> = [
   ["RUSSIA", "Blast at the Sarov federal nuclear centre kills five workers."],
@@ -304,6 +304,7 @@ const briefs: Array<[string, string]> = [
   ["CLIMATE", "WMO says a record super El Nino will run into 2027; 50 million more people face hunger risk."],
   ["HEALTH", "A twice-yearly HIV prevention jab at about $40 a year reaches patients in Zambia."],
   ["SPACE", "China's Tianwen-2 probe samples asteroid Kamoalewa."],
+  ["GAMBIA", "Voters drop marbles into metal drums to choose their president."],
 ];
 
 for (const [tag, text] of briefs) {
@@ -316,7 +317,7 @@ for (const [tag, text] of briefs) {
     drawText(extra, MARGIN + tagW, y, 2, INK);
     y += CELL_H * 2;
   }
-  y += 4;
+  y += 2;
 }
 
 // Footer
